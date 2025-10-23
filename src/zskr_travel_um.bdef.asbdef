@@ -1,0 +1,32 @@
+unmanaged implementation in class zbp_skr_travel_um unique;
+strict ( 2 );
+
+define behavior for zskr_travel_um alias Travel
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) TravelId;
+  field ( mandatory ) AgencyId, CustomerId, BeginDate, EndDate;
+
+  action(features : instance) setstatus result[1] $self;
+
+  mapping for /dmo/travel control /dmo/s_travel_intx
+  {
+  TravelId = travel_id;
+  AgencyId = agency_id;
+  CustomerId = customer_id;
+  BeginDate = begin_date;
+  EndDate = end_date;
+  BookingFee = booking_fee;
+  TotalPrice = total_price;
+  CurrencyCode = currency_code;
+  Description = description;
+  Status = status;
+  }
+
+}

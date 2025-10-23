@@ -1,0 +1,8 @@
+@EndUserText.label: 'Unmanaged Travel Req'
+define service ZSKR_travel_um {
+  expose zskr_travel_um          as travel;
+  expose zskr_agency             as agency;
+  expose zskr_customer           as customer;
+  expose I_Currency              as currency;
+  expose /DMO/I_Travel_Status_VH as travelstatus;
+}

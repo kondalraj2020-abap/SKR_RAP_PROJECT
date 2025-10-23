@@ -1,0 +1,48 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for Zskr_proj_travel alias Travel
+implementation in class Zskr_proj_travel_proj unique
+{
+  use create ( augment );
+  use update;
+  use delete;
+
+  use action Activate;
+  use action Prepare;
+  use action Edit;
+  use action Resume;
+  use action Discard;
+
+  use action copyTravel;
+
+  use association _booking { create; with draft; }
+  use association _Attachment { create; with draft; }
+}
+
+define behavior for zskr_proj_booking alias Booking
+{
+  use update;
+  use delete;
+
+  use association _travel{ with draft; }
+  use association _booksupp { create; with draft; }
+}
+
+define behavior for zskr_proj_booksupp alias Booksuppl
+{
+  use update;
+  use delete;
+
+  use association _Travel { with draft; }
+  use association _booking { with draft; }
+}
+
+define behavior for zskr_proj_attch alias Attachment
+{
+  use update;
+  use delete;
+
+  use association _travel{ with draft; }
+}

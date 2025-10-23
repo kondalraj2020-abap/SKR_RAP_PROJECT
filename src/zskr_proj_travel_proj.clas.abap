@@ -1,0 +1,5 @@
+CLASS zskr_proj_travel_proj DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zskr_proj_travel.
+ENDCLASS.
+
+CLASS zskr_proj_travel_proj IMPLEMENTATION.
+ENDCLASS.

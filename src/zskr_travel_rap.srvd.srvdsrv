@@ -1,0 +1,15 @@
+@EndUserText.label: 'Travel request'
+define service ZSKR_travel_rap {
+  expose Zskr_proj_travel         as Travel;
+  expose zskr_proj_booking        as Booking;
+  expose zskr_proj_attch          as attachment;
+  expose zskr_proj_booksupp       as BookSupp;
+  expose /DMO/I_Agency            as Agency;
+  expose /DMO/I_Customer          as Sustomer;
+  expose I_Currency               as Currency;
+  expose /DMO/I_Overall_Status_VH as Overallstatus;
+  expose /DMO/I_Carrier           as Carrier;
+  expose /DMO/I_Connection        as Connection;
+  expose /DMO/I_Booking_Status_VH as BookingStatus;
+  expose /DMO/I_Supplement        as Product;
+}
